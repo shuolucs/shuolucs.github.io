@@ -32,9 +32,13 @@
     var bio = p.bio.map(function (b) { return "<p>" + b + "</p>"; }).join("");
     $("hero-bio").innerHTML = bio;
 
-    $("hero-highlights").innerHTML = p.highlights.map(function (h) {
-      return '<div class="highlight-pill">' + icon(h.icon) + "<span>" + h.text + "</span></div>";
-    }).join("");
+    if (p.highlights.length) {
+      $("hero-highlights").innerHTML = p.highlights.map(function (h) {
+        return '<div class="highlight-pill">' + icon(h.icon) + "<span>" + h.text + "</span></div>";
+      }).join("");
+    } else {
+      $("hero-highlights").style.display = "none";
+    }
 
     $("hero-email").href = "mailto:" + p.email;
     $("hero-cv").href = p.cvUrl;
@@ -90,25 +94,37 @@
       '<span class="venue-year">' + pub.venue + " " + pub.year + "</span></div>";
   }
 
-  function renderPublications() {
-    var list = S.publications.filter(matchesFilter);
-    $("pub-list").innerHTML = list.map(function (pub) {
-      var badges = pub.badges.map(function (b) {
-        return '<span class="pub-badge ' + badgeClass(b) + '">' + icon("fa-star") + b + "</span>";
-      }).join("");
-      var links = pub.links.map(function (l) {
-        var i = l.label === "Paper" ? "fa-file-lines" : l.label === "Code" || l.label === "GitHub" ? "fa-code-branch" : "fa-arrow-up-right-from-square";
-        return '<a class="pub-link" href="' + l.url + '" target="_blank" rel="noopener">' + icon(i) + l.label + "</a>";
-      }).join("");
-      return '<article class="pub-item reveal">' + pubThumb(pub) +
-        '<div class="pub-main"><h3 class="pub-title">' + pub.title + "</h3>" +
-        '<div class="pub-meta"><span class="pub-role">' + pub.role + "</span>" + badges + "</div>" +
-        '<div class="pub-links">' + links + "</div></div></article>";
-    }).join("");
+  var PUB_AREAS = ["Agent Harness", "Model & Context", "World Model & Action"];
 
-    if (list.length === 0) {
-      $("pub-list").innerHTML = '<p style="color:var(--muted)">No publications match this filter.</p>';
+  function pubItemHTML(pub) {
+    var badges = pub.badges.map(function (b) {
+      return '<span class="pub-badge ' + badgeClass(b) + '">' + icon("fa-star") + b + "</span>";
+    }).join("");
+    var links = pub.links.map(function (l) {
+      var i = l.label === "Paper" ? "fa-file-lines" : l.label === "Code" || l.label === "GitHub" ? "fa-code-branch" : "fa-arrow-up-right-from-square";
+      return '<a class="pub-link" href="' + l.url + '" target="_blank" rel="noopener">' + icon(i) + l.label + "</a>";
+    }).join("");
+    return '<article class="pub-item reveal">' + pubThumb(pub) +
+      '<div class="pub-main"><h3 class="pub-title">' + pub.title + "</h3>" +
+      '<div class="pub-meta"><span class="pub-role">' + pub.role + "</span>" + badges + "</div>" +
+      '<div class="pub-links">' + links + "</div></div></article>";
+  }
+
+  function renderPublications() {
+    var html = "";
+    PUB_AREAS.forEach(function (area) {
+      var list = S.publications.filter(function (pub) {
+        return pub.area === area && matchesFilter(pub);
+      });
+      if (!list.length) return;
+      html += '<h3 class="pub-area-title">' + area + "</h3>";
+      html += list.map(pubItemHTML).join("");
+    });
+
+    if (!html) {
+      html = '<p style="color:var(--muted)">No publications match this filter.</p>';
     }
+    $("pub-list").innerHTML = html;
   }
 
   function renderFilters() {
@@ -118,20 +134,25 @@
   }
 
   /* ---------- experience ---------- */
+  function tlItemHTML(e) {
+    var isEdu = e.type === "education";
+    var isProject = e.type === "project";
+    var cls = isEdu ? "edu" : isProject ? "project" : "work";
+    var dot = isEdu ? "fa-graduation-cap" : isProject ? "fa-flask" : "fa-briefcase";
+    var notes = e.notes.map(function (n) { return "<li>" + n + "</li>"; }).join("");
+    var mentor = e.mentor ? '<p class="tl-mentor">' + e.mentor + "</p>" : "";
+    var period = e.period ? '<span class="tl-period">' + e.period + "</span>" : "";
+    var location = e.location ? " · " + e.location : "";
+    return '<div class="tl-item ' + cls + ' reveal"><div class="tl-dot">' + icon(dot) + "</div>" +
+      '<div class="tl-card"><div class="tl-head"><h3 class="tl-org">' + e.org + location + "</h3>" + period + "</div>" +
+      '<p class="tl-role">' + e.role + "</p><ul class=\"tl-notes\">" + notes + "</ul>" + mentor + "</div></div>";
+  }
+
   function renderExperience() {
-    $("experience-timeline").innerHTML = S.experience.map(function (e) {
-      var isEdu = e.type === "education";
-      var isProject = e.type === "project";
-      var cls = isEdu ? "edu" : isProject ? "project" : "work";
-      var dot = isEdu ? "fa-graduation-cap" : isProject ? "fa-flask" : "fa-briefcase";
-      var notes = e.notes.map(function (n) { return "<li>" + n + "</li>"; }).join("");
-      var mentor = e.mentor ? '<p class="tl-mentor">' + e.mentor + "</p>" : "";
-      var period = e.period ? '<span class="tl-period">' + e.period + "</span>" : "";
-      var location = e.location ? " · " + e.location : "";
-      return '<div class="tl-item ' + cls + ' reveal"><div class="tl-dot">' + icon(dot) + "</div>" +
-        '<div class="tl-card"><div class="tl-head"><h3 class="tl-org">' + e.org + location + "</h3>" + period + "</div>" +
-        '<p class="tl-role">' + e.role + "</p><ul class=\"tl-notes\">" + notes + "</ul>" + mentor + "</div></div>";
-    }).join("");
+    var edu = S.experience.filter(function (e) { return e.type === "education"; });
+    var work = S.experience.filter(function (e) { return e.type !== "education"; });
+    $("education-timeline").innerHTML = edu.map(tlItemHTML).join("");
+    $("experience-timeline").innerHTML = work.map(tlItemHTML).join("");
   }
 
   /* ---------- honors ---------- */

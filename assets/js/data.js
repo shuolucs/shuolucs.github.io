@@ -19,16 +19,11 @@ window.SITE = {
     linkedin: "https://www.linkedin.com/in/%E7%A1%95-%E5%8D%A2-36057a340/",
     cvUrl: "https://www.overleaf.com/project/6a7dfabd4231a36ab8de5b12",
     bio: [
-      "I am a master's student at the National Laboratory of Pattern Recognition (NLPR), Institute of Automation, Chinese Academy of Sciences (CASIA), advised by Prof. Ran He (IEEE Fellow, NSFC Distinguished Young Scholar) and Prof. Jian Liang.",
-      "My research centers on <strong>Agent and Its Environment</strong>: Agent = Harness + Model + Context; Environment = World Model; Agent + Environment = Agent–World Action Model. In practice, I build and evaluate large-scale foundation models and agent systems, including Qwen, HarnessX, and Agent's Last Exam.",
+      "I am a master's student at the National Laboratory of Pattern Recognition (NLPR), Institute of Automation, Chinese Academy of Sciences (CASIA), advised by <a href=\"https://scholar.google.com/citations?user=eY8i-mQAAAAJ&hl=en\" target=\"_blank\" rel=\"noopener\">Prof. Jian Liang</a> and <a href=\"https://scholar.google.com/citations?user=ayrg9AUAAAAJ\" target=\"_blank\" rel=\"noopener\">Prof. Ran He</a> (IEEE Fellow).",
+      "My research centers on <strong>Agent and Its Environment</strong>:<br>Agent = Harness + Model + Context<br>Environment = World Model<br>Agent + Environment = Agent–World Action Model",
       "I have published <strong>five first-author papers</strong> at ACM Computing Surveys, NeurIPS, ACM Multimedia, EMNLP, and CIKM, and gained research experience at Alibaba Qwen, Xiaomi, JD.com, and Meituan."
     ],
-    highlights: [
-      { icon: "fa-file-lines", text: "5 first-author papers at CSUR / NeurIPS / ACM MM / EMNLP / CIKM" },
-      { icon: "fa-award", text: "ESI Highly Cited Paper (Top 1%, 2026)" },
-      { icon: "fa-microphone-lines", text: "2 Oral papers + 1 NeurIPS Spotlight" },
-      { icon: "fa-fire", text: "Agent's Last Exam ranked #1 on Hugging Face Daily Papers" }
-    ]
+    highlights: []
   },
 
   research: [
@@ -59,7 +54,7 @@ window.SITE = {
       notes: [
         "National Laboratory of Pattern Recognition (NLPR).",
         "Advisors: Prof. Ran He (IEEE Fellow) and Prof. Jian Liang.",
-        "GPA 3.95 / 4.00 · National Scholarship for Postgraduate Students."
+        "GPA 3.95 / 4.00 · National Scholarship for Postgraduate Students (2026.11)."
       ]
     },
     {
@@ -127,7 +122,7 @@ window.SITE = {
   ],
 
   honors: [
-    { title: "National Scholarship, China", detail: "", year: "2026" },
+    { title: "National Scholarship, China", detail: "", year: "2026.11" },
     { title: "Pandeng Scholarship", detail: "Institute of Automation, CAS", year: "2026" },
     { title: "Outstanding Student", detail: "Institute of Automation, CAS", year: "2026" },
     { title: "Outstanding Graduate of Heilongjiang Province", detail: "", year: "2024" },
@@ -178,13 +173,14 @@ window.SITE = {
   ],
 
   news: [
-    { date: "2026", text: "WorldCoder-Bench accepted to <strong>NeurIPS 2026</strong>." },
-    { date: "2026", text: "Agent's Last Exam accepted to <strong>NeurIPS 2026</strong> and ranked <strong>#1 on Hugging Face Daily Papers</strong>." },
-    { date: "2026", text: "OOD survey selected as <strong>ESI Highly Cited Paper (Top 1%)</strong>." },
-    { date: "2026", text: "Awarded the <strong>National Scholarship</strong>, Pandeng Scholarship, and CASIA Outstanding Student." },
-    { date: "2026", text: "World Intelligence Agent featured by <strong>Synced (Machine Heart)</strong>." },
-    { date: "2025", text: "Uni-Layout accepted to <strong>ACM Multimedia 2025 (Oral)</strong>." },
-    { date: "2025", text: "RepoMaster accepted to <strong>NeurIPS 2025 (Spotlight)</strong>." }
+    { date: "2026.12", text: "Our <strong>World Intelligence Agent</strong> (co-first author) is accepted by <strong>ICLR 2027</strong>." },
+    { date: "2026.11", text: "Awarded the <strong>National Scholarship</strong>, Pandeng Scholarship, and CASIA Outstanding Student." },
+    { date: "2026.11", text: "World Intelligence Agent featured by <strong>Synced (Machine Heart)</strong>." },
+    { date: "2026.09", text: "WorldCoder-Bench accepted to <strong>NeurIPS 2026</strong>." },
+    { date: "2026.09", text: "Agent's Last Exam accepted to <strong>NeurIPS 2026</strong> and ranked <strong>#1 on Hugging Face Daily Papers</strong>." },
+    { date: "2026.09", text: "OOD survey selected as <strong>ESI Highly Cited Paper (Top 1%)</strong>." },
+    { date: "2025.09", text: "RepoMaster accepted to <strong>NeurIPS 2025 (Spotlight)</strong>." },
+    { date: "2025.07", text: "Uni-Layout accepted to <strong>ACM Multimedia 2025 (Oral)</strong>." }
   ],
 
   service: {
@@ -199,6 +195,7 @@ window.SITE.publications = [
     venue: "ACM Computing Surveys (CSUR)",
     year: "2025",
     type: "journal",
+    area: "Model & Context",
     role: "First Author",
     badges: ["ESI Highly Cited (Top 1%, 2026)", "SCI Q1 · IF 30.4"],
     links: [
@@ -211,6 +208,7 @@ window.SITE.publications = [
     venue: "NeurIPS",
     year: "2026",
     type: "conference",
+    area: "World Model & Action",
     role: "First Author",
     badges: [],
     links: [
@@ -223,6 +221,7 @@ window.SITE.publications = [
     venue: "ACM Multimedia",
     year: "2025",
     type: "conference",
+    area: "Model & Context",
     role: "First Author",
     badges: ["Oral"],
     links: [
@@ -235,6 +234,7 @@ window.SITE.publications = [
     venue: "EMNLP",
     year: "2026",
     type: "conference",
+    area: "Model & Context",
     role: "First Author",
     badges: [],
     links: [
@@ -247,6 +247,7 @@ window.SITE.publications = [
     venue: "CIKM",
     year: "2026",
     type: "conference",
+    area: "Model & Context",
     role: "First Author",
     badges: [],
     links: [
@@ -259,6 +260,7 @@ window.SITE.publications = [
     venue: "ICLR",
     year: "2027",
     type: "conference",
+    area: "World Model & Action",
     role: "Co-first Author",
     badges: ["Featured by Synced (Machine Heart)"],
     links: [
@@ -272,6 +274,7 @@ window.SITE.publications = [
     venue: "AAAI",
     year: "2026",
     type: "conference",
+    area: "Agent Harness",
     role: "Core Contributor",
     badges: ["Oral", "Featured by Synced (Machine Heart)"],
     links: [
@@ -287,6 +290,7 @@ window.SITE.publications.push(
     venue: "NeurIPS",
     year: "2025",
     type: "conference",
+    area: "Agent Harness",
     role: "Second Author",
     badges: ["Spotlight"],
     links: [
@@ -299,6 +303,7 @@ window.SITE.publications.push(
     venue: "NeurIPS",
     year: "2026",
     type: "conference",
+    area: "Agent Harness",
     role: "Contributor",
     badges: ["Ranked #1 on Hugging Face Daily Papers", "Featured by Synced"],
     links: [
@@ -311,6 +316,7 @@ window.SITE.publications.push(
     venue: "NeurIPS",
     year: "2026",
     type: "conference",
+    area: "Agent Harness",
     role: "Contributor",
     badges: [],
     links: [
@@ -322,6 +328,7 @@ window.SITE.publications.push(
     venue: "Technical Report",
     year: "2026",
     type: "preprint",
+    area: "Agent Harness",
     role: "Co-first Author · Core Contributor",
     badges: ["Harness Evolution Lead"],
     links: [
@@ -333,6 +340,7 @@ window.SITE.publications.push(
     venue: "Preprint",
     year: "2026",
     type: "preprint",
+    area: "Agent Harness",
     role: "First Author · Project Leader",
     badges: ["Featured by AI Era"],
     links: [
@@ -345,6 +353,7 @@ window.SITE.publications.push(
     venue: "Under Review at Nature Human Behaviour",
     year: "2026",
     type: "preprint",
+    area: "Agent Harness",
     role: "First Author",
     badges: [],
     links: []
@@ -354,6 +363,7 @@ window.SITE.publications.push(
     venue: "Under Review at TMLR",
     year: "2026",
     type: "preprint",
+    area: "Agent Harness",
     role: "First Author",
     badges: [],
     links: [
