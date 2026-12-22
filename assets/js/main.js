@@ -121,8 +121,9 @@
   function renderExperience() {
     $("experience-timeline").innerHTML = S.experience.map(function (e) {
       var isEdu = e.type === "education";
-      var cls = isEdu ? "edu" : "work";
-      var dot = isEdu ? "fa-graduation-cap" : "fa-briefcase";
+      var isProject = e.type === "project";
+      var cls = isEdu ? "edu" : isProject ? "project" : "work";
+      var dot = isEdu ? "fa-graduation-cap" : isProject ? "fa-flask" : "fa-briefcase";
       var notes = e.notes.map(function (n) { return "<li>" + n + "</li>"; }).join("");
       var mentor = e.mentor ? '<p class="tl-mentor">' + e.mentor + "</p>" : "";
       var period = e.period ? '<span class="tl-period">' + e.period + "</span>" : "";

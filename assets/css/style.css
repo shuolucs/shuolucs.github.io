@@ -460,6 +460,7 @@ a:hover { text-decoration: underline; }
   z-index: 1;
 }
 .tl-item.work .tl-dot { color: var(--accent); }
+.tl-item.project .tl-dot { color: var(--green); }
 .tl-card {
   background: #fff;
   border: 1px solid var(--line);

@@ -108,6 +108,21 @@ window.SITE = {
         "Developed Uni-Layout (ACM MM 2025 Oral) with Layout-HF100K and Dynamic-Margin Preference Optimisation.",
         "Developed One Size, Many Fits (OSMF) and Group-DPO for group-wise preference alignment (CIKM 2026)."
       ]
+    },
+    {
+      type: "project",
+      org: "Code2Video Bench",
+      role: "Core Member · Benchmark Design & Query Authoring",
+      period: "2025.10 – 2025.11",
+      location: "",
+      mentor: "",
+      notes: [
+        "Surveyed video-generation workflows (CC / Codex; Python, Three.js) and existing Video Bench setups, focusing on scenes rather than high-polygon assets.",
+        "With a senior labmate, defined two Code2Video Bench directions — code for photorealistic video and code-based representation of artworks — and settled on Code2Video.",
+        "Prepared query seeds and instructions referencing VBench and VibeVideoBench; reviewed the query authoring kit and wrote a detailed review.",
+        "Organized two labmates to join question curation; led the E_Spaces_and_environments review and supplemented scoring rubrics.",
+        "Surveyed Agent Value (values) and process-oriented evaluation methods. [Conclusion: pending]"
+      ]
     }
   ],
 
