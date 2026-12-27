@@ -43,12 +43,12 @@ body>footer{width:min(1080px,90%);margin:auto;display:flex;justify-content:space
 @media(max-width:700px){#talks li{grid-template-columns:1fr;gap:2px}#talks li span{font-size:14px}}
 @media(max-width:960px){header nav div a:nth-child(n+4){display:inline}header nav{height:auto;flex-wrap:wrap}header nav div{flex-wrap:wrap}}
 #beyond{min-width:0}
-.Cheche{--count:4}
+.Cheche{--count:2;max-width:535px}
 .Travel{--count:6}
 .snapshots{display:grid;grid-template-columns:repeat(var(--count),1fr);gap:10px;margin:22px 0}
 .snapshots a{overflow:hidden;border-radius:10px;cursor:zoom-in}
 .snapshots img{aspect-ratio:1.08;object-position:center;border-radius:0}
-.Cheche a:last-child img{object-position:50% 74%}
+.snapshots.Cheche{grid-template-columns:repeat(2,minmax(0,1fr))}
 .Travel a:first-child img{object-position:50% 75%}
 @media(prefers-reduced-motion:no-preference){.snapshots img{transition:transform .3s}.snapshots a:hover img{transform:scale(1.055)}}
 @media(max-width:700px){.snapshots{grid-template-columns:repeat(var(--count),43%);overflow-x:auto;scroll-snap-type:x mandatory;gap:7px;padding-bottom:6px}.snapshots a{scroll-snap-align:start}.snapshots img{aspect-ratio:1}}
