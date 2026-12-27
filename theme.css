@@ -1,0 +1,33 @@
+:root{--accent:#7241ae;--wash:color-mix(in srgb,var(--accent) 10%,white);scroll-padding-top:74px}
+header{position:sticky;top:10px;z-index:100;width:min(1080px,96%);margin:10px auto 0;border:1px solid #dce4ef;border-radius:28px;background:#ffffffed;backdrop-filter:blur(16px);box-shadow:0 5px 20px #12263f12}
+header nav{width:100%;padding:0 21px;gap:15px;height:52px;font-size:13px;white-space:nowrap}
+header .brand{font-size:22px}
+header nav div{gap:clamp(11px,1.35vw,18px);font-size:13px;position:relative}
+nav a[aria-current]{color:var(--accent);text-decoration:underline;text-underline-offset:6px}
+#palette{margin:0;padding:0 0 0 10px;border:none;border-left:1px solid #dce4ef;display:flex}
+#palette button{width:24px;height:28px;border:none;padding:0;background:transparent!important;cursor:pointer;display:grid;place-items:center}
+#palette button:before{content:'';width:15px;height:15px;background:var(--dot);border-radius:50%}
+#palette button[aria-pressed=true]:before{box-shadow:0 0 0 2px white,0 0 0 3px var(--dot)}
+#palette button:hover:before{transform:scale(1.12)}
+@media(max-width:1020px){
+:root{scroll-padding-top:96px}
+header nav{display:grid;grid-template-columns:1fr auto;gap:0 10px;height:auto;padding:4px 16px 0}
+header nav div{grid-row:2;grid-column:1/-1;flex-wrap:nowrap;overflow:auto;padding:6px 0 10px;gap:16px;scrollbar-width:none;font-size:13px}
+header nav div a:nth-child(n){display:inline}
+
+
+}
+@media(max-width:380px){header nav{width:100%;gap:0 4px}header .brand{font-size:18px}#palette{padding:0;border:none}}
+#menu{display:none}
+@media(max-width:760px){
+ header nav{grid-template-columns:1fr auto auto;gap:0 6px;padding:5px 10px 4px 14px}
+ #menu{display:grid;place-items:center;background:var(--wash);color:var(--accent);border:none;border-radius:50%;width:34px;height:34px;padding:0;font-size:17px}
+ header nav #sections{display:none}
+ header nav.expanded #sections{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;white-space:normal;padding:8px}
+ #sections a{padding:9px 0}
+ :root{scroll-padding-top:66px}
+ #palette{border:0;padding:0}
+ #experience h2{font-size:clamp(24px,7.4vw,32px)}
+ #publications .resources a,#topics button,#subtopics button{min-height:32px;display:inline-flex;align-items:center}
+}
+@media(max-width:360px){header nav{padding-inline:8px;gap:0 2px}header .brand{font-size:17px}}
